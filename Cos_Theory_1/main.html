@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>コラム：一度も登らずに世界一を見抜いた「三角法」の物語</title>
+<style>
+  :root {
+    --primary: #1b4f72;
+    --accent: #d35400;
+    --bg: #f4f7f9;
+    --card-bg: #ffffff;
+    --text: #2c3e50;
+    --subtext: #566573;
+    --border: #d5dbdb;
+    --highlight-bg: #fef9e7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    padding-bottom: 60px;
+  }
+  header {
+    background: linear-gradient(135deg, #1b4f72 0%, #2874a6 100%);
+    color: #fff;
+    padding: 48px 20px 40px;
+    text-align: center;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    margin-bottom: 14px;
+  }
+  header h1 {
+    font-size: 1.65rem;
+    line-height: 1.4;
+    max-width: 680px;
+    margin: 0 auto 12px;
+  }
+  header p.subtitle {
+    font-size: 0.95rem;
+    color: #d6eaf8;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  .intro-box {
+    background: var(--card-bg);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 20px;
+    margin: -24px auto 28px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    font-size: 0.98rem;
+  }
+  article.chapter {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 26px 22px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .chapter-label {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+  article.chapter h2 {
+    font-size: 1.3rem;
+    color: var(--primary);
+    margin-bottom: 14px;
+    line-height: 1.4;
+  }
+  article.chapter p {
+    margin-bottom: 14px;
+    font-size: 1rem;
+  }
+  .key-point {
+    background: var(--highlight-bg);
+    border: 1px solid #f39c12;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-top: 14px;
+    font-weight: bold;
+    color: #7e5109;
+    font-size: 0.96rem;
+  }
+  .diagram-wrap {
+    margin: 18px 0;
+    text-align: center;
+    background: #f8fbfd;
+    border: 1px solid #d6eaf8;
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .diagram-wrap svg {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  .caption {
+    font-size: 0.82rem;
+    color: var(--subtext);
+    margin-top: 6px;
+  }
+  /* Interactive Simulator */
+  .sim-box {
+    background: #ebf5fb;
+    border: 2px solid #2980b9;
+    border-radius: 12px;
+    padding: 22px 18px;
+    margin: 28px 0;
+  }
+  .sim-box h3 {
+    color: var(--primary);
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+  }
+  .sim-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 16px 0;
+    background: #fff;
+    padding: 14px;
+    border-radius: 8px;
+  }
+  .control-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .control-row label {
+    font-size: 0.92rem;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+  }
+  input[type=range] {
+    width: 100%;
+    accent-color: var(--accent);
+  }
+  .sim-result {
+    background: var(--primary);
+    color: #fff;
+    padding: 14px;
+    border-radius: 8px;
+    text-align: center;
+  }
+  .sim-result .val {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #f1c40f;
+  }
+  /* Quiz Toggle */
+  .quiz-box {
+    background: #fff;
+    border: 2px dashed #27ae60;
+    border-radius: 10px;
+    padding: 18px;
+    margin: 24px 0;
+  }
+  .quiz-btn {
+    background: #27ae60;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    width: 100%;
+  }
+  .quiz-answer {
+    display: none;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #d5dbdb;
+    font-size: 0.95rem;
+  }
+  .download-section {
+    text-align: center;
+    margin: 0 auto 28px;
+  }
+  .download-btn {
+    display: inline-block;
+    background: #1b4f72;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 13px 24px;
+    border-radius: 8px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    transition: background-color 0.2s, transform 0.2s;
+  }
+  .download-btn:hover {
+    background: #2874a6;
+    transform: translateY(-1px);
+  }
+  .download-btn:focus-visible {
+    outline: 3px solid #f39c12;
+    outline-offset: 3px;
+  }
+
+  footer {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--subtext);
+    margin-top: 32px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">数学Ⅰ　第4章　図形と計量　特設コラム</div>
+  <h1>一度も山に登らず、160km離れた場所から世界一を見抜いた物語</h1>
+  <p class="subtitle">〜エベレストの標高のはかり方と「自分の位置」を知る三角法〜</p>
+</header>
+
+<div class="container">
+  <div class="intro-box">
+    世界最高峰エベレスト（8,849m）に人類が初めて登頂したのは1953年のこと。<br>
+    しかしその<strong>約100年も前</strong>に、一度も山に近づくことなく<strong>「高校で習う三角法」</strong>だけで世界一の高さが突き止められていました。
+  </div>
+
+  <div class="download-section">
+    <a class="download-btn"
+       href="余弦定理板書計画用ダイジェスト.pptx"
+       download="余弦定理I_解答.pptx">
+      📥 余弦定理I　解答
+    </a>
+  </div>
+
+  <!-- 第1話 -->
+  <article class="chapter">
+    <span class="chapter-label">第1話：概略</span>
+    <h2>立ち入り禁止の世界最高峰をどう測る？</h2>
+    <p>19世紀、インドを植民地支配していた<strong>大英帝国（東インド会社）</strong>は、税金徴収や鉄道建設のためにインド全土の正確な地図を作ろうとしていました。</p>
+    <p>しかし、北にそびえるヒマラヤ山脈のネパールやチベットは当時<strong>「鎖国中」</strong>。外国人が足を踏み入れると処刑されるほど厳しく閉ざされており、山のふもとに近づくことさえ不可能でした。</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 460 280">
+        <rect x="0" y="0" width="460" height="280" fill="#d6eaf8" rx="8"/>
+        <!-- India -->
+        <polygon points="40,210 100,140 160,260 210,260 270,150 380,150 420,220 420,40 120,40" fill="#fcf3cf" stroke="#b7950b" stroke-width="2"/>
+        <!-- Locked Nepal/Tibet -->
+        <polygon points="180,95 240,80 350,80 390,115 360,145 200,140" fill="#fadbd8" stroke="#c0392b" stroke-width="2" stroke-dasharray="5,4"/>
+        <text x="285" y="102" font-size="12" font-weight="bold" fill="#922b21" text-anchor="middle">ネパール・チベット</text>
+        <text x="285" y="118" font-size="11" font-weight="bold" fill="#c0392b" text-anchor="middle">【鎖国・立ち入り禁止】</text>
+        <!-- Everest -->
+        <polygon points="275,135 290,112 305,135" fill="#566573"/>
+        <circle cx="290" cy="112" r="4" fill="#c0392b"/>
+        <text x="290" y="72" font-size="12" font-weight="bold" fill="#1c2833" text-anchor="middle">第15峰（のちのエベレスト）</text>
+        <text x="150" y="200" font-size="13" font-weight="bold" fill="#7d6608" text-anchor="middle">インド（大英帝国支配）</text>
+      </svg>
+      <div class="caption">図1：ネパール側には一歩も入れないため、遠く離れたインド側から測るしかなかった</div>
+    </div>
+
+    <div class="key-point">
+      「山に登れないなら、160km以上離れたインド側から計算だけで高さを測ろう！」——前代未聞の挑戦が始まります。
+    </div>
+  </article>
+
+  <!-- 第2話 -->
+  <article class="chapter">
+    <span class="chapter-label">第2話：作戦</span>
+    <h2>まずは「自分の位置」を完璧に固める</h2>
+    <p>遠くの山の位置や高さを正確に計算するには、大前提として<strong>「測る側である自分が、今地球上のどこにいるか」</strong>が1ミリも狂わずにわかっている必要があります。</p>
+    <p>イギリス測量隊は、インドの南端から北のヒマラヤのふもとまで約2,400kmにわたり、<strong>三角形の網（三角網）</strong>を何十年もかけてつなぎました。</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 460 250">
+        <rect x="0" y="0" width="460" height="250" fill="#ebf5fb" rx="8"/>
+        <!-- Triangulation chain -->
+        <polyline points="170,220 150,180 200,180 160,140 220,140 180,100 250,100 220,70 300,70" fill="none" stroke="#2980b9" stroke-width="2.5"/>
+        <polyline points="170,220 200,180 220,140 250,100 300,70" fill="none" stroke="#2980b9" stroke-width="2.5"/>
+        <polyline points="150,180 160,140 180,100 220,70" fill="none" stroke="#2980b9" stroke-width="2.5"/>
+        <!-- Observation points A & B -->
+        <circle cx="220" cy="70" r="6" fill="#e67e22" stroke="#1b4f72" stroke-width="2"/>
+        <circle cx="300" cy="70" r="6" fill="#e67e22" stroke="#1b4f72" stroke-width="2"/>
+        <text x="205" y="60" font-size="13" font-weight="bold" fill="#1b4f72">観測点 A</text>
+        <text x="310" y="60" font-size="13" font-weight="bold" fill="#1b4f72">観測点 B</text>
+        <rect x="45" y="115" width="165" height="52" rx="6" fill="#fff" stroke="#2980b9" stroke-width="1.5"/>
+        <text x="127" y="137" font-size="11" font-weight="bold" fill="#1b4f72" text-anchor="middle">インド南端から三角網をつなぎ</text>
+        <text x="127" y="155" font-size="11" font-weight="bold" fill="#d35400" text-anchor="middle">A・Bの「自分の位置」を確定！</text>
+      </svg>
+      <div class="caption">図2：既知の基準線から三角形をつなぎ、観測点A・Bの座標と標高を100%確定させた</div>
+    </div>
+
+    <div class="key-point">
+      自分の現在地が完璧に固まれば、あとは遠くの目標と「三角形」を作るだけで距離も高さも割り出せます。
+    </div>
+  </article>
+
+  <!-- 第3話 -->
+  <article class="chapter">
+    <span class="chapter-label">第3話：方法</span>
+    <h2>正弦・余弦定理 × tan θ の2段階作戦</h2>
+    <p><strong>【手順①】水平距離 d を出す（正弦定理・余弦定理）</strong><br>
+    自分の位置が確定した2地点 A, B から、遠くの山頂 H を見た角度（水平角）を測ります。三角形 △ABH の1辺と角度が揃うため、<strong>正弦定理・余弦定理</strong>を使って、歩けない160kmの水平距離 d を計算しました。</p>
+
+    <p><strong>【手順②】高さ h を出す（直角三角形の tan θ）</strong><br>
+    距離 d がわかれば、あとは観測点 A から山頂 P を見上げた角度（仰角 θ）を望遠鏡付きの分度器（経緯儀）で測るだけです。直角三角形の三角比 <strong>h ＝ d × tan θ</strong>（＋地球の丸み補正）で高さを算出しました。</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 460 220">
+        <rect x="0" y="0" width="460" height="220" fill="#fef9e7" rx="8"/>
+        <!-- Left: Top View -->
+        <text x="115" y="24" font-size="12" font-weight="bold" fill="#1b4f72" text-anchor="middle">① 真上から見た図（距離 d）</text>
+        <polygon points="40,175 180,175 130,55" fill="#d6eaf8" stroke="#2874a6" stroke-width="2"/>
+        <text x="35" y="192" font-size="12" font-weight="bold">A</text>
+        <text x="180" y="192" font-size="12" font-weight="bold">B</text>
+        <text x="130" y="46" font-size="12" font-weight="bold" text-anchor="middle">H（山頂）</text>
+        <text x="72" y="115" font-size="12" font-weight="bold" fill="#d35400">距離 d</text>
+
+        <!-- Divider -->
+        <line x1="230" y1="20" x2="230" y2="200" stroke="#bdc3c7" stroke-dasharray="4,4"/>
+
+        <!-- Right: Side View -->
+        <text x="345" y="24" font-size="12" font-weight="bold" fill="#922b21" text-anchor="middle">② 真横から見た図（高さ h）</text>
+        <polygon points="255,175 415,175 415,65" fill="#fadbd8" stroke="#c0392b" stroke-width="2"/>
+        <polyline points="403,175 403,163 415,163" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+        <text x="255" y="192" font-size="11" font-weight="bold">観測点A</text>
+        <text x="415" y="56" font-size="11" font-weight="bold" text-anchor="middle">山頂P</text>
+        <text x="335" y="192" font-size="11" font-weight="bold" fill="#1b4f72" text-anchor="middle">距離 d</text>
+        <text x="305" y="168" font-size="11" font-weight="bold" fill="#d35400">仰角 θ</text>
+        <text x="422" y="125" font-size="12" font-weight="bold" fill="#c0392b">高さ h</text>
+      </svg>
+      <div class="caption">図3：2地点からの角度で距離 d を出し（左）、見上げ角 θ と tan θ で高さ h を出す（右）</div>
+    </div>
+  </article>
+
+  <!-- インタラクティブ体験：ミニシミュレーター -->
+  <section class="sim-box">
+    <h3>🎮 体験シミュレーター：君も測量隊になって計算してみよう！</h3>
+    <p style="font-size:0.92rem;">観測点からの距離 <strong>d</strong> と、山頂を見上げた角度 <strong>θ</strong> を動かして、山の高さがどう計算されるか試してみよう（※地球の丸み補正は省略した簡易計算です）。</p>
+    <div class="sim-controls">
+      <div class="control-row">
+        <label><span>山までの水平距離 d</span><span id="dist-val">160 km</span></label>
+        <input type="range" id="dist-slider" min="50" max="250" value="160">
+      </div>
+      <div class="control-row">
+        <label><span>山頂を見上げた角度（仰角 θ）</span><span id="ang-val">3.10°</span></label>
+        <input type="range" id="ang-slider" min="1.5" max="6.0" step="0.05" value="3.10">
+      </div>
+    </div>
+    <div class="sim-result">
+      <div style="font-size:0.9rem;">計算された山の高さ（h ＝ d × tan θ）</div>
+      <div class="val" id="height-out">8,666 m</div>
+    </div>
+  </section>
+
+  <!-- 第4話：結果 -->
+  <article class="chapter">
+    <span class="chapter-label">第4話：結果と現代へのつながり</span>
+    <h2>初登頂の100年前に「誤差わずか9m」で世界一を特定！</h2>
+    <p>1856年、インド人数学者ラダナート・シクダールらが6か所の観測データを筆算で集計し、この山の高さを<strong>8,840m（29,002フィート）</strong>と発表しました。</p>
+    <p>現代の人工衛星（GPS）による最新測量値は<strong>8,849m</strong>。人類が初めてエベレストの頂上に立った1953年よりも約100年早く、160km離れた場所からの計算だけで<strong>誤差わずか9m</strong>という驚異の精度を達成していたのです。</p>
+
+    <div class="key-point">
+      【まとめ】三角法は「自分の位置」を最強の武器にする技術<br>
+      「自分が今どこにいるか」を基準点と三角形で正確に知ることができれば、立ち入れない場所さえも正確に測れます。私たちが毎日使うスマホのGPSも、上空の人工衛星と三角形を作って現在地を割り出す、まったく同じ三角法の仕組みで動いています！
+    </div>
+  </article>
+
+  <!-- 確認ミニクイズ -->
+  <div class="quiz-box">
+    <strong>💡 最後の確認クイズ</strong>
+    <p style="font-size:0.95rem; margin-top:6px;">もしインド側の観測点 A と B の「自分の位置」が100mズレていたら、160km先のエベレストの計算結果はどうなるでしょう？</p>
+    <button class="quiz-btn" onclick="document.getElementById('q-ans').style.display='block'">答えを見る</button>
+    <div class="quiz-answer" id="q-ans">
+      <strong>答え：エベレストの位置や高さも大きくズレてしまいます！</strong><br>
+      遠くの目標を三角形で正確に測るためには、まず測る側である<strong>「自分の現在地（基準点）」</strong>を正確に知ることが何より重要なのです。
+    </div>
+  </div>
+
+  <footer>
+    ©Hiroto Yamaguchi ｜ 数学Ⅰ 第4章 図形と計量 学習コラム
+  </footer>
+</div>
+
+<script>
+  const distSlider = document.getElementById('dist-slider');
+  const angSlider = document.getElementById('ang-slider');
+  const distVal = document.getElementById('dist-val');
+  const angVal = document.getElementById('ang-val');
+  const heightOut = document.getElementById('height-out');
+
+  function updateSim() {
+    const dKm = parseFloat(distSlider.value);
+    const thetaDeg = parseFloat(angSlider.value);
+    distVal.textContent = dKm + " km";
+    angVal.textContent = thetaDeg.toFixed(2) + "°";
+
+    const thetaRad = thetaDeg * Math.PI / 180;
+    const hMeters = Math.round((dKm * 1000) * Math.tan(thetaRad));
+    heightOut.textContent = hMeters.toLocaleString() + " m";
+  }
+
+  distSlider.addEventListener('input', updateSim);
+  angSlider.addEventListener('input', updateSim);
+  updateSim();
+</script>
+
+</body>
+</html>
